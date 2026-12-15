@@ -1,5 +1,38 @@
 load(":bt_kernel.bzl", "define_bt_modules")
 
+def define_kalama():
+    define_bt_modules(
+        target = "kalama",
+        modules = [
+            "btpower",
+            "bt_fm_slim",
+            "radio-i2c-rtc6226-qca",
+        ],
+        config_options = [
+            "CONFIG_MSM_BT_POWER",
+            "CONFIG_BTFM_SLIM",
+            "CONFIG_I2C_RTC6226_QCA",
+            "CONFIG_BT_HW_SECURE_DISABLE",
+        ]
+    )
+
+def define_parrot():
+    define_bt_modules(
+        target = "parrot",
+        modules = [
+            "btpower",
+            "bt_fm_slim",
+            "radio-i2c-rtc6226-qca",
+        ],
+        config_options = [
+            "CONFIG_MSM_BT_POWER",
+            "CONFIG_BTFM_SLIM",
+            "CONFIG_I2C_RTC6226_QCA",
+            "CONFIG_BT_HW_SECURE_DISABLE",
+        ]
+    )
+
+
 def define_pineapple():
     define_bt_modules(
         target = "pineapple",
@@ -38,9 +71,9 @@ def define_sun():
         ]
     )
 
-def define_parrot():
+def define_waipio():
     define_bt_modules(
-        target = "parrot66",
+        target = "waipio",
         modules = [
             "btpower",
             "bt_fm_slim",
@@ -50,6 +83,6 @@ def define_parrot():
             "CONFIG_MSM_BT_POWER",
             "CONFIG_BTFM_SLIM",
             "CONFIG_I2C_RTC6226_QCA",
-            #"CONFIG_BT_HW_SECURE_DISABLE",
+            "CONFIG_BT_HW_SECURE_DISABLE",
         ]
     )
